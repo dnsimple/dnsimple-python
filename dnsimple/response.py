@@ -43,17 +43,17 @@ class Response(object):
 
             raise DNSimpleException(http_response=http_response)
 
-        self.__class__.http_response = http_response
-        self.__class__.headers = self.__class__.http_response.headers
-        self.__class__.rate_limit = int(self.__class__.headers['X-RateLimit-Limit'])
-        self.__class__.rate_limit_remaining = int(self.__class__.headers['X-RateLimit-Remaining'])
-        self.__class__.rate_limit_reset = int(self.__class__.headers['X-RateLimit-Reset'])
+        self.http_response = http_response
+        self.headers = self.http_response.headers
+        self.rate_limit = int(self.headers['X-RateLimit-Limit'])
+        self.rate_limit_remaining = int(self.headers['X-RateLimit-Remaining'])
+        self.rate_limit_reset = int(self.headers['X-RateLimit-Reset'])
 
         self.add_data(obj, http_response)
 
         # TODO Check response body is not empty as workaround for bug where server sends empty response despite having Content-Type: application/json, causing parser to crash.
         if http_response.status_code != 204 and http_response.text != '':
-            self.__class__.pagination = None if http_response.json().get('pagination') is None else Pagination(
+            self.pagination = None if http_response.json().get('pagination') is None else Pagination(
                 http_response.json().get('pagination'))
 
     def add_data(self, obj, http_response):
@@ -62,16 +62,16 @@ class Response(object):
         if obj is not None:
             raw_json = http_response.json()
         if obj is None:
-            self.__class__.data = None
+            self.data = None
         elif 'data' not in raw_json:
-            self.__class__.data = obj(raw_json)
+            self.data = obj(raw_json)
         elif type(raw_json.get('data')) is list:
-            self.__class__.data = return_list_of(obj, raw_json.get('data'))
+            self.data = return_list_of(obj, raw_json.get('data'))
         elif type(raw_json.get('data')) is dict and type(raw_json.get('data').get('rows')) is list and type(raw_json.get('data').get('headers')) is list:
-            self.__class__.data = return_list_with_headers_of(obj, raw_json.get('data').get('rows'),
-                                                              raw_json.get('data').get('headers'))
+            self.data = return_list_with_headers_of(obj, raw_json.get('data').get('rows'),
+                                                    raw_json.get('data').get('headers'))
         else:
-            self.__class__.data = obj(raw_json.get('data'))
+            self.data = obj(raw_json.get('data'))
 
 
 class Pagination(object):
