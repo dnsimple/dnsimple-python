@@ -5,7 +5,7 @@ import responses
 
 from dnsimple.extra import return_list_of
 from dnsimple.response import Response, Pagination
-from dnsimple.struct import Whoami, Domain
+from dnsimple.struct import Whoami, Domain, ZoneRecord
 from tests.helpers import DNSimpleMockResponse
 
 
@@ -78,6 +78,25 @@ class ResponseTest(unittest.TestCase):
 
         self.assertIsNone(empty_response.pagination)
         self.assertEqual(2, list_response.pagination.total_entries)
+
+    @responses.activate
+    def test_list_keeps_its_data_and_pagination_after_other_responses(self):
+        responses.add(DNSimpleMockResponse(method=responses.GET,
+                                           url='https://api.sandbox.dnsimple.com/v2/1010/domains',
+                                           fixture_name='listDomains/success'))
+        responses.add(DNSimpleMockResponse(method=responses.GET,
+                                           url='https://api.sandbox.dnsimple.com/v2/1010/zones/example.com/records',
+                                           fixture_name='listZoneRecords/success'))
+        responses.add(DNSimpleMockResponse(method=responses.GET,
+                                           url='https://api.sandbox.dnsimple.com/v2/1010/domains/1',
+                                           fixture_name='getDomain/success'))
+        list_response = Response(requests.get('https://api.sandbox.dnsimple.com/v2/1010/domains'), Domain)
+        Response(requests.get('https://api.sandbox.dnsimple.com/v2/1010/zones/example.com/records'), ZoneRecord)
+        single_response = Response(requests.get('https://api.sandbox.dnsimple.com/v2/1010/domains/1'), Domain)
+
+        self.assertEqual([181984, 181985], [domain.id for domain in list_response.data])
+        self.assertEqual(2, list_response.pagination.total_entries)
+        self.assertIsNone(single_response.pagination)
 
 
 if __name__ == '__main__':

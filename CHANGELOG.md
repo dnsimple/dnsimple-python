@@ -6,7 +6,7 @@ This project uses [Semantic Versioning 2.0.0](http://semver.org/), the format is
 
 ### Fixed
 
-- Fixed a `Response` taking the data, headers, rate limits and pagination of the most recent response. (#520)
+- Fixed a `Response` taking the data, HTTP response, headers, rate limits and pagination of the most recent response. (#522)
 
 ## 8.1.0 - 2026-09-17
 
