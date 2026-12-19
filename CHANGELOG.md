@@ -6,7 +6,7 @@ This project uses [Semantic Versioning 2.0.0](http://semver.org/), the format is
 
 ### Removed
 
-- Removed the unused `Collaborator` struct. The methods that returned it were removed in 5.0.0.
+- **BREAKING**: Removed the unused `Collaborator` struct. The methods that returned it were removed in 5.0.0.
 
 ### Security
 
