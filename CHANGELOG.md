@@ -4,6 +4,10 @@ This project uses [Semantic Versioning 2.0.0](http://semver.org/), the format is
 
 ## main
 
+### Removed
+
+- **BREAKING**: Removed the unused `Collaborator` struct. The methods that returned it were removed in 5.0.0.
+
 ### Security
 
 - Raised the minimum `certifi` version to `>=2026.10.18` to address GHSA-6q48-6c7w-9gw2.
