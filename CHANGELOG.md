@@ -8,6 +8,10 @@ This project uses [Semantic Versioning 2.0.0](http://semver.org/), the format is
 
 - Fixed a `Response` taking the data, HTTP response, headers, rate limits and pagination of the most recent response. (#522)
 
+### Security
+
+- Raised the minimum `certifi` version to `>=2026.10.18` to address GHSA-6q48-6c7w-9gw2.
+
 ## 8.1.0 - 2026-09-17
 
 ### Deprecated
